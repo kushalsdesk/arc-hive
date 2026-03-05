@@ -2,6 +2,16 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect, useCallback } from "react";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { Dock, DockIcon } from "@/components/ui/dock";
+import { Layers } from "lucide-react";
 
 interface Project {
   id: string;
@@ -26,18 +36,13 @@ function useIsMobile() {
   return isMobile;
 }
 
-export function ProjectDial({
-  projects,
-  activeProject,
-  setActiveProject,
-}: ProjectDialProps) {
+export function ProjectDial({ projects, activeProject, setActiveProject }: ProjectDialProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isMobile = useIsMobile();
 
-  const activeColor =
-    projects.find((p) => p.id === activeProject)?.color || "#94a3b8";
+  const activeColor = projects.find((p) => p.id === activeProject)?.color || "#94a3b8";
 
   const scheduleClose = useCallback(() => {
     closeTimerRef.current = setTimeout(() => setIsOpen(false), 180);
@@ -50,129 +55,49 @@ export function ProjectDial({
     }
   }, []);
 
-  // Outside tap to close on mobile
+  // Close on outside tap (mobile)
   useEffect(() => {
-    if (!isMobile || !isOpen) return;
+    if (!isOpen) return;
     const onDown = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node))
         setIsOpen(false);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [isMobile, isOpen]);
+  }, [isOpen]);
 
   useEffect(() => () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
   }, []);
 
   return (
-    <div
+    <motion.div
       ref={containerRef}
-      className="fixed right-0 top-1/2 -translate-y-1/2 z-50"
-      onMouseEnter={() => { if (!isMobile) { cancelClose(); setIsOpen(true); } }}
-      onMouseLeave={() => { if (!isMobile) scheduleClose(); }}
+      className="fixed bottom-4 z-50"
+      style={{ left: "calc(50% + 200px)" }}
+      initial={{ y: 100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 0.6, duration: 0.5 }}
     >
-      {/*
-        Single morphing surface — handle and panel are mutually exclusive.
-        AnimatePresence mode="wait" ensures handle fully exits before
-        panel enters (and vice versa), so they never coexist.
-        Both share the same border-right:none + rounded-l shape so
-        the morph feels like one continuous element expanding/collapsing.
-      */}
-      <AnimatePresence mode="wait">
-        {!isOpen ? (
-          /* ── CLOSED: slim handle tab ── */
-          <motion.button
-            key="handle"
-            onClick={() => isMobile && setIsOpen(true)}
-            aria-label="Open project selector"
-            className="flex items-center justify-center rounded-l-2xl cursor-pointer relative overflow-hidden"
-            style={{
-              width: isMobile ? 16 : 22,
-              height: isMobile ? 60 : 88,
-              backgroundColor: "rgba(2, 6, 23, 0.90)",
-              border: `1.5px solid ${activeColor}50`,
-              borderRight: "none",
-              boxShadow: `-3px 0 20px ${activeColor}30, inset -2px 0 8px ${activeColor}15`,
-              backdropFilter: "blur(10px)",
-            }}
-            initial={{ opacity: 0, scaleY: 0.6 }}
-            animate={{
-              opacity: 1,
-              scaleY: 1,
-              // Attention nudge: waits 2s, then bounces left twice, then rests
-              // Repeats every 5s so it keeps drawing attention without being annoying
-              x: [0, 0, -7, 0, -5, 0, 0, 0, 0, 0],
-            }}
-            exit={{
-              opacity: 0,
-              scaleY: 0.6,
-              transition: { duration: 0.15, ease: "easeIn" },
-            }}
-            transition={{
-              opacity: { duration: 0.2, ease: "easeOut" },
-              scaleY: { duration: 0.2, ease: "easeOut" },
-              x: {
-                duration: 2.5,
-                repeat: Infinity,
-                repeatDelay: 2.5,
-                ease: "easeInOut",
-                times: [0, 0.15, 0.25, 0.38, 0.46, 0.56, 0.65, 0.75, 0.88, 1],
-              },
-            }}
-          >
-            {/* Pulsing stripe */}
-            <motion.div
-              className="rounded-full"
-              style={{
-                width: 2.5,
-                height: isMobile ? 26 : 40,
-                backgroundColor: activeColor,
-              }}
-              animate={{ opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-            {/* Ambient glow dot */}
-            <motion.div
-              className="absolute rounded-full"
-              style={{
-                width: 5, height: 5,
-                backgroundColor: activeColor,
-                filter: "blur(3px)",
-              }}
-              animate={{ opacity: [0.3, 0.85, 0.3] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.button>
-        ) : (
-          /* ── OPEN: expanded panel ── */
+      {/* Popover — rises above dock on hover/tap */}
+      <AnimatePresence>
+        {isOpen && (
           <motion.div
-            key="panel"
-            className="flex flex-col gap-2 p-3 rounded-l-2xl"
+            className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 flex flex-col gap-1.5 p-2 rounded-xl"
             style={{
-              backgroundColor: "rgba(2, 6, 23, 0.82)",
+              backgroundColor: "rgba(2, 6, 23, 0.88)",
               border: `1px solid ${activeColor}35`,
-              borderRight: "none",
-              boxShadow: `
-                -6px 0 40px ${activeColor}28,
-                -2px 0 12px ${activeColor}18,
-                inset 1px 0 0 ${activeColor}10
-              `,
+              boxShadow: `0 -4px 32px ${activeColor}25, 0 0 12px ${activeColor}15`,
               backdropFilter: "blur(16px)",
-              transformOrigin: "right center",
+              minWidth: 175,
             }}
-            initial={{ opacity: 0, scaleX: 0.3, scaleY: 0.5 }}
-            animate={{ opacity: 1, scaleX: 1, scaleY: 1 }}
-            exit={{
-              opacity: 0,
-              scaleX: 0.2,
-              scaleY: 0.4,
-              transition: { duration: 0.18, ease: "easeIn" },
-            }}
-            transition={{
-              duration: 0.28,
-              ease: [0.34, 1.3, 0.64, 1],
-            }}
+            // Keep open when hovering the popover itself
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+            initial={{ opacity: 0, y: 8, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.94 }}
+            transition={{ duration: 0.2, ease: [0.34, 1.2, 0.64, 1] }}
           >
             {projects.map((project, index) => {
               const isActive = project.id === activeProject;
@@ -181,79 +106,65 @@ export function ProjectDial({
                   key={project.id}
                   onClick={() => {
                     setActiveProject(project.id);
-                    if (isMobile) setIsOpen(false);
+                    setIsOpen(false);
                   }}
-                  className="flex items-center gap-2.5 rounded-xl text-left whitespace-nowrap font-medium cursor-pointer select-none"
+                  className="flex items-center gap-2.5 rounded-lg text-left whitespace-nowrap font-medium cursor-pointer select-none w-full"
                   style={{
-                    paddingInline: isMobile ? 10 : 14,
-                    paddingBlock: isMobile ? 7 : 9,
-                    fontSize: isMobile ? 11 : 12,
-                    backgroundColor: isActive
-                      ? `${project.color}20`
-                      : "rgba(255,255,255,0.03)",
+                    paddingInline: 12,
+                    paddingBlock: 8,
+                    fontSize: 12,
+                    backgroundColor: isActive ? `${project.color}20` : "rgba(255,255,255,0.03)",
                     border: `1px solid ${isActive ? project.color + "60" : "rgba(255,255,255,0.06)"}`,
                     color: isActive ? project.color : "rgba(203,213,225,0.65)",
-                    boxShadow: isActive
-                      ? `0 0 16px ${project.color}35, inset 0 0 8px ${project.color}12`
-                      : "none",
+                    boxShadow: isActive ? `0 0 14px ${project.color}30, inset 0 0 8px ${project.color}10` : "none",
                     fontFamily: "inherit",
-                    maxWidth: isMobile ? 150 : 190,
                     transition: "background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s",
                   }}
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    delay: 0.1 + index * 0.055,
-                    type: "spring",
-                    stiffness: 420,
-                    damping: 28,
-                  }}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.04, type: "spring", stiffness: 400, damping: 28 }}
                   whileHover={{
                     backgroundColor: `${project.color}18`,
                     color: project.color,
                     borderColor: `${project.color}50`,
-                    boxShadow: `0 0 18px ${project.color}40`,
+                    boxShadow: `0 0 16px ${project.color}35`,
                     scale: 1.02,
                   }}
                   whileTap={{ scale: 0.96 }}
                 >
                   {/* Color dot */}
                   <motion.span
-                    className="rounded-full shrink-0 inline-block"
+                    className="rounded-full shrink-0"
                     style={{
-                      width: isMobile ? 6 : 8,
-                      height: isMobile ? 6 : 8,
+                      width: 7,
+                      height: 7,
                       backgroundColor: project.color,
                       display: "inline-block",
                     }}
-                    animate={isActive
-                      ? { boxShadow: [`0 0 4px ${project.color}`, `0 0 10px ${project.color}`, `0 0 4px ${project.color}`] }
-                      : { boxShadow: "none" }
+                    animate={
+                      isActive
+                        ? { boxShadow: [`0 0 3px ${project.color}`, `0 0 8px ${project.color}`, `0 0 3px ${project.color}`] }
+                        : { boxShadow: "none" }
                     }
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   />
 
                   {/* Label */}
-                  <span style={{
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    display: "block",
-                    maxWidth: isMobile ? 118 : 158,
-                  }}>
+                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", display: "block", maxWidth: 130 }}>
                     {project.name}
                   </span>
 
-                  {/* Active bar — slides between rows via layoutId */}
+                  {/* Active bar */}
                   {isActive && (
                     <motion.span
                       className="ml-auto rounded-full shrink-0"
                       style={{
                         width: 2,
-                        height: isMobile ? 14 : 18,
+                        height: 16,
                         backgroundColor: project.color,
-                        boxShadow: `0 0 6px ${project.color}`,
+                        boxShadow: `0 0 5px ${project.color}`,
                       }}
-                      layoutId="activeBar"
+                      layoutId="dialActiveBar"
                       transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -263,6 +174,57 @@ export function ProjectDial({
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+
+      {/* Dock — identical shell to Navbar */}
+      <TooltipProvider>
+        <Dock
+          direction="middle"
+          className="bg-black/60 backdrop-blur-md border border-gray-700/50 shadow-2xl shadow-black/40 px-2 gap-2"
+        >
+          <DockIcon>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  // Desktop: toggle on click; Mobile: toggle on click
+                  onClick={() => setIsOpen((v) => !v)}
+                  onMouseEnter={() => { if (!isMobile) { cancelClose(); setIsOpen(true); } }}
+                  onMouseLeave={() => { if (!isMobile) scheduleClose(); }}
+                  aria-label="Switch project"
+                  className={cn(
+                    buttonVariants({ variant: "ghost", size: "icon" }),
+                    "relative size-10 rounded-md transition-all duration-300",
+                    isOpen
+                      ? "bg-white/10 text-white"
+                      : "text-slate-400 hover:text-white hover:bg-gray-800/50"
+                  )}
+                >
+                  <Layers
+                    size={20}
+                    style={{ color: isOpen ? activeColor : undefined }}
+                    className="transition-colors duration-300"
+                  />
+
+                  {/* Active dot — same style as navbar dot, colored by active project */}
+                  {isOpen && (
+                    <motion.span
+                      layoutId="dial-active-dot"
+                      className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
+                      style={{ backgroundColor: activeColor }}
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                </button>
+              </TooltipTrigger>
+              <TooltipContent
+                side="top"
+                className="bg-black/80 backdrop-blur-md border border-gray-700/50 text-slate-200 text-xs font-medium"
+              >
+                Projects
+              </TooltipContent>
+            </Tooltip>
+          </DockIcon>
+        </Dock>
+      </TooltipProvider>
+    </motion.div>
   );
 }

@@ -5,7 +5,6 @@ import { ExternalLink, Github } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigationStore, type ProjectId } from "@/store/navigationStore";
-import { ProjectDial } from "@/components/layout/ProjectDial";
 
 const projects = [
   {
@@ -74,9 +73,6 @@ const projects = [
   },
 ];
 
-// Slim data shape for the dial — only what it needs
-const dialProjects = projects.map(({ id, name, color }) => ({ id, name, color }));
-
 function ProjectCard({ project }: { project: typeof projects[number] }) {
   return (
     <AnimatePresence mode="wait">
@@ -133,10 +129,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
                     <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
                       {project.name}
                     </h3>
-                    <p
-                      className="text-sm sm:text-base font-medium"
-                      style={{ color: project.color }}
-                    >
+                    <p className="text-sm sm:text-base font-medium" style={{ color: project.color }}>
                       {project.type}
                     </p>
                   </motion.div>
@@ -167,23 +160,11 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
                           }}
                           initial={{ opacity: 0, scale: 0 }}
                           animate={{ opacity: 1, scale: 1 }}
-                          transition={{
-                            duration: 0.3,
-                            delay: 0.3 + techIndex * 0.05,
-                          }}
-                          whileHover={{
-                            scale: 1.15,
-                            boxShadow: `0 0 20px ${project.color}40`,
-                          }}
+                          transition={{ duration: 0.3, delay: 0.3 + techIndex * 0.05 }}
+                          whileHover={{ scale: 1.15, boxShadow: `0 0 20px ${project.color}40` }}
                           title={tech.name}
                         >
-                          <img
-                            src={tech.icon}
-                            alt={tech.name}
-                            width={24}
-                            height={24}
-                            className="object-contain w-6 h-6"
-                          />
+                          <img src={tech.icon} alt={tech.name} width={24} height={24} className="object-contain w-6 h-6" />
                         </motion.div>
                       ))}
                     </div>
@@ -218,10 +199,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
                   <Button
                     size="lg"
                     className="md:flex-1 text-white font-medium transition-all duration-300 border-2"
-                    style={{
-                      backgroundColor: project.color,
-                      borderColor: project.color,
-                    }}
+                    style={{ backgroundColor: project.color, borderColor: project.color }}
                     onMouseEnter={(e) => {
                       e.currentTarget.style.boxShadow = `0 0 30px ${project.color}80`;
                       e.currentTarget.style.transform = "translateY(-2px)";
@@ -247,23 +225,10 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
 
 const ProjectSection = () => {
   const activeProject = useNavigationStore((state) => state.activeProject);
-  const setActiveProject = useNavigationStore((state) => state.setActiveProject);
-
-  const currentProject =
-    projects.find((p) => p.id === activeProject) || projects[0];
+  const currentProject = projects.find((p) => p.id === activeProject) || projects[0];
 
   return (
-    <section
-      id="projects"
-      className="py-20 relative z-10 min-h-screen flex flex-col"
-    >
-      {/* ── Side dial — fixed to viewport right, only visible on this section ── */}
-      <ProjectDial
-        projects={dialProjects}
-        activeProject={activeProject as string}
-        setActiveProject={(id) => setActiveProject(id as ProjectId)}
-      />
-
+    <section id="projects" className="py-20 relative z-10 min-h-screen flex flex-col">
       <div className="container mx-auto px-4 md:px-6 relative flex-1 flex flex-col">
         <div className="flex-1 flex items-center justify-center">
           <ProjectCard project={currentProject} />
