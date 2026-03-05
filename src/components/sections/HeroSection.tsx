@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Rocket, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import HeroBackground from "@/components/layout/HeroBackground";
-import GlassButton from "@/components/ui/GlassButton";
+import GlassButton from "@/components/ui/glass-button";
 import { useNavigationStore } from "@/store/navigationStore";
 
 const HeroSection = () => {
@@ -78,9 +78,8 @@ const HeroSection = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
-          I build. I break. I rebuild. The{" "}
-          <span className="text-teal-400/50">Gravitational pull</span>
-          <br /> of curiosity keeps expanding my universe of builds.
+          I build. I break. I rebuild.{" "}<br />
+          <span className="text-teal-400/50">Huge Gravitational pull</span>
         </motion.p>
 
         <motion.div
