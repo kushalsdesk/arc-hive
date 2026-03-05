@@ -3,13 +3,14 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigationStore, type JourneyExperience } from "@/store/navigationStore";
 import { Button } from "@/components/ui/button";
+import { Globe } from "@/components/layout/Globe";
 
 const journeyData = [
   {
     id: "current" as JourneyExperience,
     year: "2024 - Present",
     title: "Backend & Systems | Independent",
-    planet: "/images/blue_crystal.png",
+    glowColor: [0.1, 0.3, 0.8] as [number, number, number],
     planetColor: "#4299E1",
     resources: [
       { name: "Go", icon: "/skills/golang.svg" },
@@ -32,7 +33,7 @@ const journeyData = [
     id: "startup" as JourneyExperience,
     year: "2021 - 2024",
     title: "Software Engineer | Leads4Needs",
-    planet: "/images/green_biome.png",
+    glowColor: [0.1, 0.6, 0.2] as [number, number, number],
     planetColor: "#48BB78",
     resources: [
       { name: "Next.js", icon: "/skills/nextjs.svg" },
@@ -53,7 +54,7 @@ const journeyData = [
     id: "education" as JourneyExperience,
     year: "2017 - 2020",
     title: "BCA | MAKAUT",
-    planet: "/images/white_pearl.png",
+    glowColor: [0.5, 0.2, 0.8] as [number, number, number],
     planetColor: "#B794F6",
     resources: [
       { name: "Java", icon: "/skills/java.svg" },
@@ -126,14 +127,9 @@ function ExperienceView({ experience }: { experience: any }) {
               exit={{ opacity: 0, scale: 0.8 }}
               transition={{ duration: 0.2, delay: 0.05 }}
             >
+              {/* Globe replaces planet image — same w-64 h-64 container */}
               <div className="relative w-64 h-64">
-                <img
-                  src={experience.planet}
-                  alt={experience.title}
-                  width={256}
-                  height={256}
-                  className="object-contain"
-                />
+                <Globe color={experience.glowColor} />
               </div>
             </motion.div>
 
@@ -198,14 +194,9 @@ function ExperienceView({ experience }: { experience: any }) {
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.25 }}
             >
-              <div className="relative w-lg h-128">
-                <img
-                  src={experience.planet}
-                  alt={experience.title}
-                  width={512}
-                  height={512}
-                  className="object-contain"
-                />
+              {/* Globe replaces planet image — same w-lg h-128 container */}
+              <div className="relative w-[512px] h-[512px]">
+                <Globe color={experience.glowColor} />
               </div>
             </motion.div>
 
