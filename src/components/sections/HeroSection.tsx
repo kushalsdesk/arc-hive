@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Rocket, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import BlackHole from "@/components/layout/BlackHole";
+import HeroBackground from "@/components/layout/HeroBackground";
+import GlassButton from "@/components/ui/GlassButton";
 import { useNavigationStore } from "@/store/navigationStore";
 
 const HeroSection = () => {
   const [typedText, setTypedText] = useState("");
+  const [isDone, setIsDone] = useState(false);
   const fullText = "Workspace Explorer & Developer";
   const setActiveSection = useNavigationStore((state) => state.setActiveSection);
 
@@ -20,35 +22,32 @@ const HeroSection = () => {
         currentIndex++;
       } else {
         clearInterval(typingInterval);
+        setIsDone(true);
       }
     }, 100);
-
     return () => clearInterval(typingInterval);
   }, []);
 
   return (
-    <section id="hero" className="relative w-full min-h-screen overflow-hidden flex flex-col items-center justify-center pt-20 pb-16">
-      <div className="absolute inset-x-0 top-0 h-96 md:h-125 lg:h-150 flex justify-center items-start overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute sm:top-10"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-        >
-          <BlackHole />
-        </motion.div>
+    <section
+      id="hero"
+      className="relative w-full min-h-screen overflow-hidden flex flex-col items-center justify-center pt-20 pb-16"
+    >
+      <div className="absolute inset-x-0 top-0 flex justify-center pointer-events-none -translate-y-1/2">
+        <HeroBackground />
       </div>
 
+      {/* Foreground content */}
       <div className="relative z-10 flex flex-col items-center justify-center px-4 text-center">
         <motion.h1
-          className="mb-2 pb-2 sm:mb-4  text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white/30 bg-clip-text leading-tight"
+          className="mb-2 pb-2 sm:mb-4 text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white/30 bg-clip-text leading-tight"
           initial={{ y: -50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         >
           Welcome to My
           <br />
-          <span className="">
+          <span>
             <p className="inline tracking-widest">WEB</p>{" "}
             <motion.div
               animate={{ opacity: [0, 1, 0] }}
@@ -67,7 +66,10 @@ const HeroSection = () => {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <span>{typedText}</span>
-          <span className="animate-pulse ml-1 inline-block h-6 sm:h-8 w-0.5 sm:w-1 bg-teal-500/50" />
+          <span
+            className={`ml-1 inline-block h-6 sm:h-8 w-0.5 sm:w-1 bg-teal-500/50 ${isDone ? "opacity-0" : "animate-pulse"
+              }`}
+          />
         </motion.h3>
 
         <motion.p
@@ -76,27 +78,29 @@ const HeroSection = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
         >
-          I build. I break. I rebuild.
-          The <span className="text-teal-400/50 ">Gravitational pull</span><br />  of curiosity keeps expanding my universe of builds.
-
+          I build. I break. I rebuild. The{" "}
+          <span className="text-teal-400/50">Gravitational pull</span>
+          <br /> of curiosity keeps expanding my universe of builds.
         </motion.p>
 
         <motion.div
-          className="flex flex-col items-center justify-center gap-3 sm:gap-4 sm:flex-row mb-6 px-4 "
+          className="flex flex-col items-center justify-center gap-3 sm:gap-4 sm:flex-row mb-6 px-4"
           initial={{ y: -10, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 1 }}
         >
-          <Button
+          <GlassButton
             onClick={() => setActiveSection("projects")}
-            className="w-full sm:w-auto bg-linear-to-r from-sky-600/60 to-black/20 backdrop-blur-md transition-colors duration-300 text-white/80 font-semibold px-6 py-3 group">
-            <Rocket className="mr-2 h-4 w-4 group-hover:animate-bounce" />
+            className="w-full sm:w-auto"
+          >
+            <Rocket className="mr-2 h-4 w-4" />
             Launch Mission
-          </Button>
+          </GlassButton>
+
           <Button
             onClick={() => setActiveSection("journey")}
             variant="outline"
-            className="w-full sm:w-auto border-teal-400 bg-teal-600/20 text-white/80 font-semibold  px-6 py-3 transition-colors duration-300"
+            className="w-full sm:w-auto border-teal-400 bg-teal-600/20 text-white/80 font-semibold px-8 py-5 transition-colors duration-300"
           >
             <Star className="mr-2 h-4 w-4" />
             Explore Galaxy
@@ -105,5 +109,6 @@ const HeroSection = () => {
       </div>
     </section>
   );
-}
-export default HeroSection
+};
+
+export default HeroSection;
