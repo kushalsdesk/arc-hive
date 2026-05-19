@@ -1,15 +1,15 @@
 "use client";
 
 const rings = [
-  { size: 160, delay: 0, color: "139, 92, 246", opacity: 0.65 },
-  { size: 260, delay: 0.5, color: "139, 92, 246", opacity: 0.50 },
-  { size: 370, delay: 1.0, color: "139, 92, 246", opacity: 0.38 },
-  { size: 490, delay: 1.5, color: "99, 102, 241", opacity: 0.28 },
-  { size: 620, delay: 2.0, color: "99, 102, 241", opacity: 0.18 },
-  { size: 760, delay: 2.5, color: "20, 184, 166", opacity: 0.11 },
-  { size: 910, delay: 3.0, color: "20, 184, 166", opacity: 0.07 },
-  { size: 1070, delay: 3.5, color: "20, 184, 166", opacity: 0.04 },
-  { size: 1240, delay: 4.0, color: "20, 184, 166", opacity: 0.02 },
+  { size: 160, delay: 0, color: "245, 158, 11", opacity: 0.65 },
+  { size: 260, delay: 0.5, color: "245, 158, 11", opacity: 0.50 },
+  { size: 370, delay: 1.0, color: "245, 158, 11", opacity: 0.38 },
+  { size: 490, delay: 1.5, color: "217, 119, 6", opacity: 0.28 },
+  { size: 620, delay: 2.0, color: "217, 119, 6", opacity: 0.18 },
+  { size: 760, delay: 2.5, color: "180, 83, 9", opacity: 0.11 },
+  { size: 910, delay: 3.0, color: "180, 83, 9", opacity: 0.07 },
+  { size: 1070, delay: 3.5, color: "180, 83, 9", opacity: 0.04 },
+  { size: 1240, delay: 4.0, color: "180, 83, 9", opacity: 0.02 },
 ];
 
 const HeroBackground = () => {
@@ -36,15 +36,15 @@ const HeroBackground = () => {
           width: 80px;
           height: 80px;
           background: black;
-          box-shadow: 0 0 40px 12px rgba(167,139,250,0.32), inset 0 0 50px rgba(0,0,0,1);
+          box-shadow: 0 0 40px 12px rgba(245,158,11,0.32), inset 0 0 50px rgba(0,0,0,1);
           will-change: transform;
           animation: void-pulse 3s ease-in-out 0.5s infinite;
         }
       `}</style>
 
       <div
-        className="relative w-full flex items-center justify-center overflow-hidden pointer-events-none"
-        style={{ height: "680px" }}
+        className="relative flex items-center justify-center pointer-events-none"
+        style={{ width: "1240px", height: "1240px" }}
       >
         {rings.map((ring, i) => (
           <div

@@ -35,11 +35,11 @@ const GlassButton = ({ children, className = "", onClick, ...props }: GlassButto
             from 0deg,
             transparent 0deg,
             transparent 60deg,
-            #14b8a6 90deg,
-            #7c3aed 150deg,
-            #06b6d4 200deg,
-            #a855f7 260deg,
-            #14b8a6 300deg,
+            #f59e0b 90deg,
+            #f97316 150deg,
+            #fde68a 200deg,
+            #ea580c 260deg,
+            #f59e0b 300deg,
             transparent 330deg,
             transparent 360deg
           );
@@ -56,7 +56,7 @@ const GlassButton = ({ children, className = "", onClick, ...props }: GlassButto
           right: 15%;
           height: 4px;
           border-radius: 9999px;
-          background: linear-gradient(90deg, #14b8a6, #7c3aed, #06b6d4, #a855f7, #14b8a6);
+          background: linear-gradient(90deg, #f59e0b, #f97316, #fde68a, #ea580c, #f59e0b);
           background-size: 300% 100%;
           animation: glow-sweep 3s linear infinite;
           filter: blur(4px);
@@ -89,7 +89,7 @@ const GlassButton = ({ children, className = "", onClick, ...props }: GlassButto
         }
 
         .glass-inner:hover {
-          background: rgba(20, 184, 166, 0.1);
+          background: rgba(245, 158, 11, 0.1);
           color: #fff;
         }
 

@@ -123,26 +123,35 @@ function TechIcon({ tech, index }: { tech: any; index: number }) {
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 relative z-10 min-h-screen flex items-center overflow-hidden">
+    <section
+      id="skills"
+      className="py-20 relative z-10 min-h-screen flex items-center overflow-hidden"
+    >
       <div className="mx-auto container px-4 md:px-6 relative w-full">
         <div className="mx-auto max-w-6xl text-center mb-12 sm:mb-16">
-          <motion.h2
-            className="mb-3 sm:mb-4  text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight bg-linear-to-r from-blue-400/50 to-teal-400/50 bg-clip-text text-transparent"
-            initial={{ y: 50, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+          <motion.div
+            className="flex items-center justify-center gap-4 mb-8"
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-          />
+          >
+            <div className="h-[1px] w-12 bg-gray-800" />
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-widest uppercase bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+              Cosmic Toolkit
+            </h2>
+            <div className="h-[1px] w-12 bg-gray-800" />
+          </motion.div>
 
           <motion.p
-            className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed"
+            className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed font-light tracking-wide"
             initial={{ y: 30, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Take a look at my cosmic toolkit of technologies. Working with Them
-            Everyday and exploring their eco-system keeps me happy.
+            Take a look at my cosmic toolkit of technologies. Working with them
+            everyday and exploring their eco-system keeps me happy.
           </motion.p>
         </div>
 
@@ -205,10 +214,10 @@ const SkillsSection = () => {
         </div>
 
         <motion.div
-          className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-radial from-blue-900/10 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-amber-500/10 to-orange-600/5 rounded-full blur-[120px] pointer-events-none"
           animate={{
             scale: [1, 1.3, 1],
-            opacity: [0.2, 0.4, 0.2],
+            opacity: [0.3, 0.6, 0.3],
           }}
           transition={{
             duration: 10,
@@ -217,10 +226,10 @@ const SkillsSection = () => {
           }}
         />
         <motion.div
-          className="absolute top-1/3 right-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-radial from-purple-900/10 to-transparent rounded-full blur-3xl pointer-events-none"
+          className="absolute top-1/3 right-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-orange-500/5 to-amber-400/5 rounded-full blur-[100px] pointer-events-none"
           animate={{
             scale: [1, 1.2, 1],
-            opacity: [0.3, 0.5, 0.3],
+            opacity: [0.2, 0.4, 0.2],
           }}
           transition={{
             duration: 8,
@@ -232,5 +241,5 @@ const SkillsSection = () => {
       </div>
     </section>
   );
-}
-export default SkillsSection
+};
+export default SkillsSection;

@@ -7,7 +7,7 @@ import { useSpring } from "framer-motion";
 const GLOBE_CONFIG: COBEOptions = {
   width: 600,
   height: 600,
-  onRender: () => { },
+  onRender: () => {},
   devicePixelRatio: 2,
   phi: 0,
   theta: 0.3,
@@ -49,13 +49,16 @@ export function Globe({ className = "", config = {}, color }: GlobeProps) {
     }
   }, []);
 
-  const updateMovement = useCallback((clientX: number) => {
-    if (pointerInteracting.current !== null) {
-      const delta = clientX - pointerInteracting.current;
-      pointerInteractionMovement.current = delta;
-      r.set(delta / 200);
-    }
-  }, [r]);
+  const updateMovement = useCallback(
+    (clientX: number) => {
+      if (pointerInteracting.current !== null) {
+        const delta = clientX - pointerInteracting.current;
+        pointerInteractionMovement.current = delta;
+        r.set(delta / 200);
+      }
+    },
+    [r],
+  );
 
   useEffect(() => {
     if (!canvasRef.current) return;
@@ -63,7 +66,11 @@ export function Globe({ className = "", config = {}, color }: GlobeProps) {
     const [cr, cg, cb] = color ?? [0.15, 0.1, 0.4];
 
     // Map land at low brightness of the same hue
-    const baseColor: [number, number, number] = [cr * 0.35, cg * 0.35, cb * 0.35];
+    const baseColor: [number, number, number] = [
+      cr * 0.35,
+      cg * 0.35,
+      cb * 0.35,
+    ];
 
     // Markers fully saturated in the same hue
     const markerColor: [number, number, number] = [cr, cg, cb];
@@ -95,15 +102,23 @@ export function Globe({ className = "", config = {}, color }: GlobeProps) {
   }, [color, config, r]);
 
   return (
-    <div className={`absolute inset-0 mx-auto aspect-square w-full max-w-150 ${className}`}>
+    <div
+      className={`absolute inset-0 mx-auto aspect-square w-full max-w-150 ${className}`}
+    >
       <canvas
         ref={canvasRef}
         className="size-full opacity-0 transition-opacity duration-500 [contain-[layout_paint_size]]"
-        onPointerDown={(e) => updatePointerInteraction(e.clientX - pointerInteractionMovement.current)}
+        onPointerDown={(e) =>
+          updatePointerInteraction(
+            e.clientX - pointerInteractionMovement.current,
+          )
+        }
         onPointerUp={() => updatePointerInteraction(null)}
         onPointerOut={() => updatePointerInteraction(null)}
         onMouseMove={(e) => updateMovement(e.clientX)}
-        onTouchMove={(e) => e.touches[0] && updateMovement(e.touches[0].clientX)}
+        onTouchMove={(e) =>
+          e.touches[0] && updateMovement(e.touches[0].clientX)
+        }
       />
     </div>
   );

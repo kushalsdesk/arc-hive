@@ -50,7 +50,7 @@ function SocialButton({ social, index }: { social: any; index: number }) {
     >
       <Button
         variant="outline"
-        className="w-full h-auto p-3 sm:p-4 lg:p-6 border-gray-700/50 hover:border-teal-400/50 bg-black/30 backdrop-blur-sm group transition-all duration-300"
+        className="w-full h-auto p-3 sm:p-4 lg:p-6 border-gray-700/50 hover:border-amber-400/50 bg-black/30 backdrop-blur-sm group transition-all duration-300"
         onClick={handleClick}
       >
         <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 w-full">
@@ -68,14 +68,14 @@ function SocialButton({ social, index }: { social: any; index: number }) {
             />
           </motion.div>
           <div className="flex-1 text-left min-w-0">
-            <h3 className="font-semibold text-white group-hover:text-teal-400 transition-colors text-sm sm:text-base truncate">
+            <h3 className="font-semibold text-white group-hover:text-amber-400 transition-colors text-sm sm:text-base truncate">
               {social.name}
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 truncate">
               {social.description}
             </p>
           </div>
-          <ExternalLink className="h-3 w-3 sm:h-4 sm:w-4 text-slate-400 group-hover:text-teal-400 transition-colors shrink-0" />
+          <ExternalLink className="h-3 w-3 sm:h-4 sm:w-4 text-slate-400 group-hover:text-amber-400 transition-colors shrink-0" />
         </div>
       </Button>
     </motion.div>
@@ -97,7 +97,8 @@ const ContactSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Here are some options to get connect with me. Getting Connected and building something great should be good.
+            Here are some options to get connect with me. Getting Connected and
+            building something great should be good.
           </motion.p>
         </div>
 
@@ -108,9 +109,24 @@ const ContactSection = () => {
           ))}
         </div>
 
+        {/* Animated Beam Divider */}
+        <div className="relative w-full h-[1px] bg-gray-800/50 mb-6 sm:mb-8">
+          <motion.div
+            className="absolute top-0 left-0 w-1/4 h-full bg-gradient-to-r from-transparent via-amber-500 to-transparent shadow-[0_0_8px_2px_rgba(245,158,11,0.5)]"
+            animate={{
+              left: ["-100%", "200%"],
+            }}
+            transition={{
+              duration: 3,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+          />
+        </div>
+
         {/* Footer Bottom */}
         <motion.div
-          className="text-center pt-6 sm:pt-8 border-t border-gray-800/50"
+          className="text-center"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -146,7 +162,6 @@ const ContactSection = () => {
               height={24}
               className="w-5 h-5 sm:w-7 sm:h-7 object-contain inline"
             />
-
           </div>
           <motion.p
             className="text-slate-500 text-xs mt-2"
@@ -165,5 +180,5 @@ const ContactSection = () => {
       </div>
     </footer>
   );
-}
-export default ContactSection
+};
+export default ContactSection;

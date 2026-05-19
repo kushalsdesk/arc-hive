@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "../../components/ui/button";
 import {
@@ -12,7 +12,11 @@ import {
 import { Dock, DockIcon } from "../../components/ui/dock";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
-import { useNavigationStore, type Section, type ProjectId } from "@/store/navigationStore";
+import {
+  useNavigationStore,
+  type Section,
+  type ProjectId,
+} from "@/store/navigationStore";
 
 const navItems: { name: string; id: Section; icon: string }[] = [
   { name: "Home", id: "hero", icon: "/nav/home.svg" },
@@ -24,10 +28,26 @@ const navItems: { name: string; id: Section; icon: string }[] = [
 ];
 
 const projectItems = [
-  { id: "first" as ProjectId, name: "Lumora | Toys & Lifestyle", color: "#F59E0B" },
-  { id: "second" as ProjectId, name: "Notes & Tones | Guitar Cheatsheet", color: "#EF4444" },
-  { id: "third" as ProjectId, name: "GreenPenny | Finance Tracker", color: "#10B981" },
-  { id: "fourth" as ProjectId, name: "Treat Earth Well | Article Platform", color: "#8B5CF6" },
+  {
+    id: "first" as ProjectId,
+    name: "Lumora | Toys & Lifestyle",
+    color: "#F59E0B",
+  },
+  {
+    id: "second" as ProjectId,
+    name: "Notes & Tones | Guitar Cheatsheet",
+    color: "#EF4444",
+  },
+  {
+    id: "third" as ProjectId,
+    name: "GreenPenny | Finance Tracker",
+    color: "#10B981",
+  },
+  {
+    id: "fourth" as ProjectId,
+    name: "Treat Earth Well | Article Platform",
+    color: "#8B5CF6",
+  },
 ];
 
 // Renders the floating menu at a fixed position calculated from the button's bounding rect
@@ -35,19 +55,40 @@ function ProjectMenu({
   open,
   anchorRect,
   activeProject,
-  activeColor,
   onSelect,
-  onMouseEnter,
-  onMouseLeave,
+  onClose,
 }: {
   open: boolean;
   anchorRect: DOMRect | null;
   activeProject: ProjectId;
   activeColor: string;
   onSelect: (id: ProjectId) => void;
-  onMouseEnter: () => void;
-  onMouseLeave: () => void;
+  onClose: () => void;
 }) {
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      // Allow clicking the anchor to toggle
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(e.target as Node) &&
+        !(
+          anchorRect &&
+          e.clientX >= anchorRect.left &&
+          e.clientX <= anchorRect.right &&
+          e.clientY >= anchorRect.top &&
+          e.clientY <= anchorRect.bottom
+        )
+      ) {
+        onClose();
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [open, anchorRect, onClose]);
+
   if (typeof document === "undefined") return null;
 
   if (!anchorRect) return null;
@@ -57,97 +98,98 @@ function ProjectMenu({
 
   // Desktop: centered on button. Mobile: right edge of menu aligns to right edge of button
   const centerX = isMobile
-    ? anchorRect.right        // right-anchor on mobile
+    ? anchorRect.right // right-anchor on mobile
     : anchorRect.left + anchorRect.width / 2; // center on desktop
 
   return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={menuRef}
           style={{
             position: "fixed",
             left: centerX,
             bottom: bottomY,
             zIndex: 9999,
-            minWidth: 200,
-            backgroundColor: "rgba(2, 6, 23, 0.55)",
+            minWidth: 220,
+            backgroundColor: "rgba(2, 2, 5, 0.85)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            border: `1px solid ${activeColor}30`,
-            boxShadow: `0 -4px 32px ${activeColor}25, 0 0 16px ${activeColor}15`,
-            borderRadius: 12,
-            padding: 8,
+            border: `1px solid rgba(255,255,255,0.1)`,
+            borderRadius: 0,
+            padding: 12,
           }}
           // Desktop: translateX(-50%) centers on button. Mobile: translateX(-100%) right-aligns to button
-          initial={{ opacity: 0, y: 8, scale: 0.94, x: isMobile ? "-100%" : "-50%" }}
-          animate={{ opacity: 1, y: 0, scale: 1, x: isMobile ? "-100%" : "-50%" }}
-          exit={{ opacity: 0, y: 8, scale: 0.94, x: isMobile ? "-100%" : "-50%" }}
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
+          initial={{ opacity: 0, y: 8, x: isMobile ? "-100%" : "-50%" }}
+          animate={{ opacity: 1, y: 0, x: isMobile ? "-100%" : "-50%" }}
+          exit={{ opacity: 0, y: 8, x: isMobile ? "-100%" : "-50%" }}
           transition={{ duration: 0.2, ease: [0.34, 1.2, 0.64, 1] }}
         >
-          <div className="flex flex-col gap-1.5">
-            {projectItems.map((project, index) => {
+          <div className="flex flex-col gap-2">
+            <span className="text-[9px] uppercase tracking-[0.2em] text-white/40 mb-1 px-2">
+              Select Mission
+            </span>
+            {projectItems.map((project) => {
               const isActive = project.id === activeProject;
               return (
-                <motion.button
+                <button
                   key={project.id}
                   onClick={() => onSelect(project.id)}
-                  className="flex items-center gap-2.5 rounded-lg text-left whitespace-nowrap font-medium cursor-pointer select-none w-full"
+                  className="group flex items-center gap-3 rounded-none text-left whitespace-nowrap font-medium cursor-pointer select-none w-full relative"
                   style={{
                     paddingInline: 12,
-                    paddingBlock: 8,
-                    fontSize: 12,
-                    backgroundColor: isActive ? `${project.color}20` : "rgba(255,255,255,0.03)",
-                    border: `1px solid ${isActive ? project.color + "60" : "rgba(255,255,255,0.06)"}`,
-                    color: isActive ? project.color : "rgba(203,213,225,0.65)",
-                    boxShadow: isActive ? `0 0 14px ${project.color}30, inset 0 0 8px ${project.color}10` : "none",
+                    paddingBlock: 10,
+                    fontSize: 10,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.1em",
+                    backgroundColor: isActive
+                      ? `rgba(255,255,255,0.05)`
+                      : "transparent",
+                    border: `1px solid ${isActive ? "rgba(255,255,255,0.1)" : "transparent"}`,
+                    color: isActive ? project.color : "rgba(255,255,255,0.5)",
                     fontFamily: "inherit",
-                    transition: "background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s",
+                    transition: "all 0.2s",
                   }}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.04, type: "spring", stiffness: 400, damping: 28 }}
-                  whileHover={{
-                    backgroundColor: `${project.color}18`,
-                    color: project.color,
-                    borderColor: `${project.color}50`,
-                    boxShadow: `0 0 16px ${project.color}35`,
-                    scale: 1.02,
-                  }}
-                  whileTap={{ scale: 0.96 }}
                 >
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity bg-white/10" />
                   {/* Color dot */}
-                  <motion.span
-                    className="rounded-full shrink-0"
-                    style={{ width: 7, height: 7, backgroundColor: project.color, display: "inline-block" }}
-                    animate={isActive
-                      ? { boxShadow: [`0 0 3px ${project.color}`, `0 0 8px ${project.color}`, `0 0 3px ${project.color}`] }
-                      : { boxShadow: "none" }
-                    }
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  <span
+                    className="w-1.5 h-1.5 z-10"
+                    style={{
+                      backgroundColor: project.color,
+                      display: "inline-block",
+                      opacity: isActive ? 1 : 0.5,
+                    }}
                   />
                   {/* Label */}
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", display: "block", maxWidth: 155 }}>
-                    {project.name}
+                  <span
+                    className="z-10 group-hover:text-white transition-colors"
+                    style={{
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      display: "block",
+                      maxWidth: 155,
+                      color: isActive ? project.color : "inherit",
+                    }}
+                  >
+                    {project.name.split(" | ")[0]}
                   </span>
-                  {/* Active bar */}
+                  {/* Active indicator */}
                   {isActive && (
-                    <motion.span
-                      className="ml-auto rounded-full shrink-0"
-                      style={{ width: 2, height: 16, backgroundColor: project.color, boxShadow: `0 0 5px ${project.color}` }}
-                      layoutId="dialActiveBar"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    <motion.div
+                      className="absolute right-0 top-0 bottom-0 w-[2px]"
+                      style={{ backgroundColor: project.color }}
+                      layoutId="menuActiveBar"
                     />
                   )}
-                </motion.button>
+                </button>
               );
             })}
           </div>
         </motion.div>
       )}
     </AnimatePresence>,
-    document.body
+    document.body,
   );
 }
 
@@ -159,44 +201,15 @@ const Navbar = () => {
 
   const [dialOpen, setDialOpen] = useState(false);
   const [anchorRect, setAnchorRect] = useState<DOMRect | null>(null);
-  const layersBtnRef = useRef<HTMLButtonElement>(null);
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const activeColor = projectItems.find((p) => p.id === activeProject)?.color ?? "#94a3b8";
+  const activeColor =
+    projectItems.find((p) => p.id === activeProject)?.color ?? "#94a3b8";
   const onProjects = activeSection === "projects";
 
   // close when leaving projects section
-  useEffect(() => { if (!onProjects) setDialOpen(false); }, [onProjects]);
-
-  const scheduleClose = useCallback(() => {
-    closeTimer.current = setTimeout(() => setDialOpen(false), 180);
-  }, []);
-
-  const cancelClose = useCallback(() => {
-    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = null; }
-  }, []);
-
-  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
-
-  const openMenu = useCallback(() => {
-    if (layersBtnRef.current) {
-      setAnchorRect(layersBtnRef.current.getBoundingClientRect());
-    }
-    setDialOpen(true);
-  }, []);
-
-  const handleLayersClick = useCallback(() => {
-    if (dialOpen) {
-      setDialOpen(false);
-    } else {
-      openMenu();
-    }
-  }, [dialOpen, openMenu]);
-
-  const handleLayersMouseEnter = useCallback(() => {
-    cancelClose();
-    openMenu();
-  }, [cancelClose, openMenu]);
+  useEffect(() => {
+    if (!onProjects) setDialOpen(false);
+  }, [onProjects]);
 
   return (
     <>
@@ -209,100 +222,129 @@ const Navbar = () => {
         <TooltipProvider>
           <Dock
             direction="middle"
-            className="bg-black/60 backdrop-blur-md border border-gray-700/50 shadow-2xl shadow-black/40 px-2 gap-2"
+            className="bg-black/80 backdrop-blur-md border border-white/10 shadow-none px-2 gap-2 rounded-none"
           >
             {/* ── Nav items ── */}
             {navItems.map((item) => {
               const isActive = activeSection === item.id;
+
+              const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+                if (item.id === "projects") {
+                  if (isActive) {
+                    if (dialOpen) {
+                      setDialOpen(false);
+                    } else {
+                      setAnchorRect(e.currentTarget.getBoundingClientRect());
+                      setDialOpen(true);
+                    }
+                  } else {
+                    setActiveSection(item.id);
+                  }
+                } else {
+                  setActiveSection(item.id);
+                  setDialOpen(false);
+                }
+              };
+
               return (
                 <DockIcon key={item.id}>
                   <Tooltip>
                     <TooltipTrigger asChild>
                       <button
-                        onClick={() => setActiveSection(item.id)}
+                        onClick={handleClick}
                         aria-label={item.name}
                         className={cn(
                           buttonVariants({ variant: "ghost", size: "icon" }),
-                          "relative size-10 rounded-md transition-all duration-300",
+                          "relative size-12 rounded-none transition-all duration-300",
                           isActive
                             ? "bg-white/10 text-white"
-                            : "text-slate-400 hover:text-white hover:bg-gray-800/50"
+                            : "text-white/40 hover:text-white hover:bg-white/5",
                         )}
                       >
-                        <img src={item.icon} alt={item.name} width={20} height={20} className="object-contain" />
+                        <img
+                          src={item.icon}
+                          alt={item.name}
+                          width={20}
+                          height={20}
+                          className="object-contain"
+                          style={{ opacity: isActive ? 1 : 0.6 }}
+                        />
+                        {item.id === "projects" && isActive && !dialOpen && (
+                          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-8 h-20 pointer-events-none">
+                            {[0, 1, 2, 3, 4].map((i) => (
+                              <motion.div
+                                key={i}
+                                className="absolute inset-x-0 bottom-0 flex justify-center text-amber-500"
+                                style={{
+                                  zIndex: 10 - i,
+                                  filter:
+                                    i === 0
+                                      ? "drop-shadow(0 0 6px rgba(245, 158, 11, 0.9))"
+                                      : "none",
+                                }}
+                                initial={{
+                                  opacity: 0,
+                                  y: 0,
+                                  scale: i === 0 ? 1.4 : 1 - i * 0.15,
+                                }}
+                                animate={{
+                                  opacity: [0, i === 0 ? 1 : 0.6 - i * 0.1, 0],
+                                  y: -60,
+                                }}
+                                transition={{
+                                  repeat: Infinity,
+                                  duration: 1.5,
+                                  delay: i * 0.12,
+                                  ease: "easeOut",
+                                }}
+                              >
+                                <svg
+                                  width="16"
+                                  height="16"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth={i === 0 ? "3" : "2"}
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                >
+                                  <path d="m18 15-6-6-6 6" />
+                                </svg>
+                              </motion.div>
+                            ))}
+                          </div>
+                        )}
                         {isActive && (
                           <motion.span
                             layoutId="nav-active-dot"
-                            className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-teal-400"
-                            transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                            className="absolute -bottom-[1px] left-1/2 -translate-x-1/2 w-4 h-[2px]"
+                            style={{
+                              backgroundColor:
+                                item.id === "projects"
+                                  ? activeColor
+                                  : "#F59E0B",
+                            }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 400,
+                              damping: 30,
+                            }}
                           />
                         )}
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent side="top" className="bg-black/80 backdrop-blur-md border border-gray-700/50 text-slate-200 text-xs font-medium">
-                      {item.name}
+                    <TooltipContent
+                      side="top"
+                      className="bg-black border border-white/10 text-white/70 text-[10px] uppercase font-bold tracking-widest rounded-none"
+                    >
+                      {item.id === "projects" && isActive
+                        ? "Switch Missions"
+                        : item.name}
                     </TooltipContent>
                   </Tooltip>
                 </DockIcon>
               );
             })}
-
-            {/* ── Separator + Layers — only on projects section ── */}
-            <AnimatePresence>
-              {onProjects && (
-                <motion.div
-                  key="project-switcher"
-                  className="flex items-center"
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "auto" }}
-                  exit={{ opacity: 0, width: 0 }}
-                  transition={{ duration: 0.25, ease: "easeInOut" }}
-                  style={{ overflow: "visible" }}
-                >
-
-                  <DockIcon>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <button
-                          ref={layersBtnRef}
-                          onClick={handleLayersClick}
-                          onMouseEnter={handleLayersMouseEnter}
-                          onMouseLeave={scheduleClose}
-                          aria-label="Switch project"
-                          className={cn(
-                            buttonVariants({ variant: "ghost", size: "icon" }),
-                            "relative size-10 rounded-md transition-all duration-300",
-                            dialOpen
-                              ? "bg-white/10 text-white"
-                              : "text-slate-400 hover:text-white hover:bg-gray-800/50"
-                          )}
-                        >
-                          <img
-                            src="/nav/stack.svg"
-                            alt="Projects"
-                            width={20}
-                            height={20}
-                            className="object-contain transition-all duration-300"
-                            style={{ opacity: dialOpen ? 1 : undefined, filter: dialOpen ? `drop-shadow(0 0 4px ${activeColor})` : undefined }}
-                          />
-                          {dialOpen && (
-                            <motion.span
-                              layoutId="dial-dot"
-                              className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                              style={{ backgroundColor: activeColor }}
-                              transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                            />
-                          )}
-                        </button>
-                      </TooltipTrigger>
-                      <TooltipContent side="top" className="bg-black/80 backdrop-blur-md border border-gray-700/50 text-slate-200 text-xs font-medium">
-                        Projects
-                      </TooltipContent>
-                    </Tooltip>
-                  </DockIcon>
-                </motion.div>
-              )}
-            </AnimatePresence>
           </Dock>
         </TooltipProvider>
       </motion.div>
@@ -313,9 +355,11 @@ const Navbar = () => {
         anchorRect={anchorRect}
         activeProject={activeProject}
         activeColor={activeColor}
-        onSelect={(id) => { setActiveProject(id); setDialOpen(false); }}
-        onMouseEnter={cancelClose}
-        onMouseLeave={scheduleClose}
+        onSelect={(id) => {
+          setActiveProject(id);
+          setDialOpen(false);
+        }}
+        onClose={() => setDialOpen(false)}
       />
     </>
   );

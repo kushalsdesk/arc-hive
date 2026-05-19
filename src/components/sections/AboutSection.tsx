@@ -1,131 +1,174 @@
 "use client";
 import { motion } from "framer-motion";
-import { Zap, Target, Heart, Users } from "lucide-react";
-import GlassCard from "@/components/ui/glass-card";
+import { Zap, Target, Heart, Users, ChevronRight } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 const aboutStats = [
   {
     icon: <Zap className="h-5 w-5 sm:h-6 sm:w-6" />,
-    label: "Years of Experience",
+    label: "Experience",
     value: "5+",
-    color: "from-yellow-400 to-orange-500",
-    borderColor: "#f97316",
   },
   {
     icon: <Target className="h-5 w-5 sm:h-6 sm:w-6" />,
-    label: "Projects Completed",
+    label: "Projects",
     value: "25+",
-    color: "from-green-400 to-blue-500",
-    borderColor: "#22c55e",
   },
   {
     icon: <Heart className="h-5 w-5 sm:h-6 sm:w-6" />,
-    label: "Happy Clients",
+    label: "Clients",
     value: "20+",
-    color: "from-pink-400 to-red-500",
-    borderColor: "#f472b6",
   },
   {
     icon: <Users className="h-5 w-5 sm:h-6 sm:w-6" />,
-    label: "Team Projects",
+    label: "Teams",
     value: "10+",
-    color: "from-purple-400 to-indigo-500",
-    borderColor: "#c084fc",
   },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-16 md:py-12 relative z-10">
-      <div className="container px-4 md:px-6 relative max-w-7xl mx-auto">
-        <div className="mx-auto max-w-4xl text-center">
+    <section
+      id="about"
+      className="py-20 md:py-32 relative z-10 bg-[#020205] text-white overflow-hidden"
+    >
+      {/* Background ambient gradient */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-amber-500/10 to-orange-600/5 rounded-full blur-[100px] pointer-events-none opacity-50" />
 
-          {/* Avatar */}
+      <div className="container px-4 md:px-6 relative max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column: Visual/HUD */}
           <motion.div
-            className="mb-10 sm:mb-10 flex justify-center"
-            initial={{ scale: 0, rotate: -180 }}
-            whileInView={{ scale: 1, rotate: 0 }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-start justify-center relative"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <div className="relative">
-              <div className="relative w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 flex items-center justify-center">
-                <motion.div
-                  className="absolute inset-0"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 12, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-                >
-                </motion.div>
-                <div className="relative z-10">
-                  <img
-                    src="images/astra.png"
-                    alt="Astronaut Bunny"
-                    width={120}
-                    height={120}
-                    className="mb-10 md:mb-20 sm:w-24 sm:h-24 md:w-60 md:h-60 object-contain"
-                  />
-                </div>
-              </div>
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto lg:mx-0">
+              {/* Outer HUD Ring */}
               <motion.div
-                className="absolute mb-2 -bottom-10 sm:-bottom-8 left-1/2 -translate-x-1/2 bg-gray-900/80 backdrop-blur-sm border border-blue-400/50 rounded-md px-3 py-1 sm:px-4 sm:py-2 text-xs sm:text-sm md:text-base text-blue-400 font-medium whitespace-nowrap z-30"
-                animate={{ opacity: [0.8, 1, 0.8] }}
-                transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
+                className="absolute inset-0 rounded-full border border-gray-800"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
               >
-                Kushal Mondal
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-4 h-1 bg-amber-500" />
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-1 bg-amber-500" />
+              </motion.div>
+
+              {/* Inner HUD Ring */}
+              <motion.div
+                className="absolute inset-8 rounded-full border border-dashed border-amber-500/20"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+              />
+
+              {/* Center Avatar */}
+              <div className="absolute inset-12 rounded-full border-2 border-amber-500/40 bg-black/60 flex items-center justify-center backdrop-blur-md overflow-hidden z-10 shadow-[0_0_40px_rgba(245,158,11,0.15)]">
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-orange-600/20" />
+                <span className="text-amber-400 text-5xl sm:text-6xl font-light tracking-tighter z-10">
+                  KM
+                </span>
+              </div>
+
+              {/* Orbiting Element */}
+              <motion.div
+                className="absolute top-1/2 left-1/2 w-full h-full"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                style={{ originX: 0.5, originY: 0.5, x: "-50%", y: "-50%" }}
+              >
+                <div
+                  className="absolute top-0 left-1/2 w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_2px_rgba(251,191,36,0.6)]"
+                  style={{ transform: "translate(-50%, -50%)" }}
+                />
               </motion.div>
             </div>
+
+            <motion.div
+              className="mt-8 flex flex-col items-center lg:items-start text-center lg:text-left z-20"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+            >
+              <div className="flex items-center gap-2 mb-2">
+                <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                <span className="text-amber-500 text-xs font-bold uppercase tracking-[0.3em]">
+                  Operative Status
+                </span>
+              </div>
+              <h3 className="text-xl text-white font-medium tracking-wide">
+                Kushal Mondal
+              </h3>
+              <p className="text-slate-400 text-sm mt-1">
+                Exploration Division • ID 8472
+              </p>
+            </motion.div>
           </motion.div>
 
-          {/* Bio */}
-          <motion.p
-            className="mb-8 sm:mb-12 text-base sm:text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed px-4"
-            initial={{ y: 30, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
+          {/* Right Column: Content & Stats */}
+          <motion.div
+            className="lg:col-span-7 flex flex-col"
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.8 }}
           >
-            Beside a little bit of Coding, Love Understandings of Computer Behaviours,
-            Low Level Communications, Planned Deadlines and Caracals.
-          </motion.p>
+            <div className="flex items-center gap-4 mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+                Subject Outline
+              </h2>
+              <Separator className="flex-1 bg-gray-800" />
+            </div>
 
-          {/* Stat Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
-            {aboutStats.map((stat, index) => (
-              <motion.div
-                key={index}
-                className="h-full"
-                initial={{ y: 50, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <GlassCard color={stat.borderColor} className="h-full w-full">
-                  <div className="p-4 sm:p-6 text-center">
-                    <motion.div
-                      className={`inline-flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-linear-to-r ${stat.color} mb-3 sm:mb-4`}
-                      whileHover={{ scale: 1.1, rotate: 360 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {stat.icon}
-                    </motion.div>
-                    <motion.div
-                      className="text-xl sm:text-2xl font-bold text-white mb-1 sm:mb-2"
-                      initial={{ scale: 0 }}
-                      whileInView={{ scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 + 0.3 }}
-                    >
-                      {stat.value}
-                    </motion.div>
-                    <div className="text-xs sm:text-sm text-slate-400 leading-tight">
-                      {stat.label}
-                    </div>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
+            {/* Bio */}
+            <div className="relative mb-10">
+              <div className="absolute -left-4 top-0 bottom-0 w-[2px] bg-gradient-to-b from-amber-500 to-transparent hidden sm:block" />
+              <p className="text-base sm:text-lg text-slate-300 leading-relaxed font-light tracking-wide">
+                Beside a little bit of Coding, I thrive on the deep
+                understandings of computer behaviours, low-level communications,
+                and successfully executing planned deadlines. Navigating through
+                complex systems is like charting unknown stars—every line of
+                code is a coordinate discovery.
+              </p>
+            </div>
 
+            {/* Bento Grid Stats */}
+            <div className="grid grid-cols-2 gap-4 sm:gap-6">
+              {aboutStats.map((stat, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
+                >
+                  <Card className="bg-black/30 border-gray-800/50 backdrop-blur-md rounded-none relative overflow-hidden group hover:border-amber-500/30 transition-colors h-full">
+                    {/* Hover internal gradient beam */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+                    <CardContent className="p-5 sm:p-6 flex flex-col items-start relative z-10">
+                      <div className="flex items-center justify-between w-full mb-4">
+                        <div className="w-10 h-10 flex items-center justify-center bg-gray-900 border border-gray-800 text-amber-500 group-hover:text-amber-400 group-hover:border-amber-500/50 transition-colors">
+                          {stat.icon}
+                        </div>
+                        <ChevronRight className="w-4 h-4 text-gray-700 group-hover:text-amber-500/50 transition-colors" />
+                      </div>
+
+                      <div className="text-2xl sm:text-4xl font-bold text-white mb-1 tracking-tighter">
+                        {stat.value}
+                      </div>
+                      <div className="text-xs text-slate-500 uppercase tracking-[0.2em] font-medium group-hover:text-amber-400/80 transition-colors">
+                        {stat.label}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
