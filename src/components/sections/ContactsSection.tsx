@@ -163,19 +163,6 @@ const ContactSection = () => {
               className="w-5 h-5 sm:w-7 sm:h-7 object-contain inline"
             />
           </div>
-          <motion.p
-            className="text-slate-500 text-xs mt-2"
-            animate={{
-              opacity: [0.5, 1, 0.5],
-            }}
-            transition={{
-              duration: 4,
-              repeat: Number.POSITIVE_INFINITY,
-              ease: "easeInOut",
-            }}
-          >
-            Transmitting from the Digital Universe
-          </motion.p>
         </motion.div>
       </div>
     </footer>

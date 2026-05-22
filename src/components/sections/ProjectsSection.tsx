@@ -89,7 +89,7 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="w-full max-w-5xl mx-auto"
       >
-        <Card className="bg-black/40 border-gray-800/50 backdrop-blur-xl transition-all duration-500 relative overflow-hidden rounded-none">
+        <Card className="bg-black/40 border-gray-800/50 backdrop-blur-xl transition-all duration-500 relative overflow-hidden rounded-sm">
           {/* Ambient Glow */}
           <div
             className={`absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br ${project.glowColor} rounded-full blur-[80px] pointer-events-none opacity-50`}
@@ -214,14 +214,14 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
                 >
                   <Button
                     variant="outline"
-                    className="flex-1 rounded-none border-gray-700 bg-transparent text-slate-300 hover:text-amber-400 hover:border-amber-500/50 hover:bg-amber-500/5 transition-all duration-300 h-12 uppercase tracking-widest text-xs font-bold"
+                    className="flex-1 rounded-sm border-gray-700 bg-transparent text-slate-300 hover:text-amber-400 hover:border-amber-500/50 hover:bg-amber-500/5 transition-all duration-300 h-12 uppercase tracking-widest text-xs font-bold"
                     onClick={() => window.open(project.github, "_blank")}
                   >
                     <Code2 className="h-4 w-4 mr-2" />
                     Source
                   </Button>
                   <Button
-                    className="flex-1 rounded-none bg-amber-500/10 border border-amber-500/50 text-amber-400 hover:bg-amber-500 hover:text-black transition-all duration-300 h-12 uppercase tracking-widest text-xs font-bold"
+                    className="flex-1 rounded-sm bg-amber-500/10 border border-amber-500/50 text-amber-400 hover:bg-amber-500 hover:text-black transition-all duration-300 h-12 uppercase tracking-widest text-xs font-bold"
                     onClick={() => window.open(project.live, "_blank")}
                   >
                     <ExternalLink className="h-4 w-4 mr-2" />

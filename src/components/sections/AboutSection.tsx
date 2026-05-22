@@ -145,7 +145,7 @@ const AboutSection = () => {
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
                 >
-                  <Card className="bg-black/30 border-gray-800/50 backdrop-blur-md rounded-none relative overflow-hidden group hover:border-amber-500/30 transition-colors h-full">
+                  <Card className="bg-black/30 border-gray-800/50 backdrop-blur-md rounded-sm relative overflow-hidden group hover:border-amber-500/30 transition-colors h-full">
                     {/* Hover internal gradient beam */}
                     <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 to-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 

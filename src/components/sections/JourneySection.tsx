@@ -17,7 +17,7 @@ const journeyData = [
     year: "2024 - Present",
     title: "Backend & Systems",
     subtitle: "Independent",
-    glowColor: [0.96, 0.62, 0.04] as [number, number, number], // Amber 500
+    glowColor: [0.96, 0.62, 0.04] as [number, number, number],
     planetColor: "#F59E0B",
     resources: [
       { name: "Go", icon: "/skills/golang.svg" },
@@ -40,7 +40,7 @@ const journeyData = [
     year: "2021 - 2024",
     title: "Software Engineer",
     subtitle: "Leads4Needs",
-    glowColor: [0.98, 0.45, 0.09] as [number, number, number], // Orange 500
+    glowColor: [0.98, 0.45, 0.09] as [number, number, number],
     planetColor: "#F97316",
     resources: [
       { name: "Next.js", icon: "/skills/react.svg" },
@@ -60,12 +60,12 @@ const journeyData = [
   {
     id: "education" as JourneyExperience,
     year: "2017 - 2020",
-    title: "BCA Scholar",
-    subtitle: "MAKAUT",
-    glowColor: [0.99, 0.9, 0.54] as [number, number, number], // Amber 200
+    title: "BCA, Computer Programming",
+    subtitle: "West Bengal University of Technology",
+    glowColor: [0.99, 0.9, 0.54] as [number, number, number],
     planetColor: "#FDE68A",
     resources: [
-      { name: "Algol", icon: null },
+      { name: "C++", icon: null },
       { name: "MySQL", icon: "/skills/mysql.svg" },
       { name: "Networks", icon: null },
     ],
@@ -81,7 +81,7 @@ function InteractiveBackground({ color }: { color: string }) {
   return (
     <div className="absolute inset-0 z-0 pointer-events-none opacity-20 overflow-hidden mix-blend-screen">
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full blur-[120px]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-200 h-200 rounded-full blur-[120px]"
         style={{
           background: `radial-gradient(circle, ${color} 0%, transparent 60%)`,
           opacity: 0.15,
@@ -105,7 +105,7 @@ function ExperienceView({ experience }: { experience: any }) {
         {/* Globe Display - Top on mobile, Left on large screens */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center relative order-1">
           <motion.div
-            className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] lg:w-[500px] lg:h-[500px] flex items-center justify-center"
+            className="relative w-75 h-75 sm:w-100 sm:h-100 lg:w-125 lg:h-125 flex items-center justify-center"
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -137,9 +137,9 @@ function ExperienceView({ experience }: { experience: any }) {
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 0.4 }}
           >
-            <Card className="bg-black/30 border-gray-800/50 backdrop-blur-md rounded-none relative overflow-hidden group">
+            <Card className="bg-black/30 border-gray-800/50 backdrop-blur-md rounded-sm relative overflow-hidden group">
               <div
-                className="absolute left-0 top-0 bottom-0 w-[3px] transition-all duration-500"
+                className="absolute left-0 top-0 bottom-0 w-0.75 transition-all duration-500"
                 style={{
                   backgroundColor: experience.planetColor,
                   boxShadow: `0 0 15px ${experience.planetColor}`,
@@ -308,7 +308,7 @@ const JourneySection = () => {
                   onClick={() => setActiveJourneyExperience(journey.id)}
                   variant="outline"
                   className={`
-                    relative px-5 sm:px-8 py-4 sm:py-6 rounded-none font-bold text-[10px] sm:text-xs tracking-[0.2em] transition-all duration-300 uppercase
+                    relative px-5 sm:px-8 py-4 sm:py-6 rounded-sm font-bold text-[10px] sm:text-xs tracking-[0.2em] transition-all duration-300 uppercase
                     ${
                       isActive
                         ? "bg-black border-2"

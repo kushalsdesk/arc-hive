@@ -1,39 +1,87 @@
-import { lazy, Suspense } from "react";
-import { useNavigationStore } from "@/store/navigationStore";
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { AnimatePresence, motion } from "framer-motion";
+import HeroSection from "./components/sections/HeroSection";
+import AboutSection from "./components/sections/AboutSection";
+import JourneySection from "./components/sections/JourneySection";
+import ProjectsSection from "./components/sections/ProjectsSection";
+import ContactSection from "./components/sections/ContactsSection";
+import SkillsSection from "./components/sections/SkillsSection";
 import Navbar from "./components/layout/Navbar";
+import { useNavigationStore } from "./store/navigationStore";
 
-const HeroSection = lazy(() => import("./components/sections/HeroSection"));
-const AboutSection = lazy(() => import("./components/sections/AboutSection"));
-const JourneySection = lazy(
-  () => import("./components/sections/JourneySection"),
-);
-const SkillsSection = lazy(() => import("./components/sections/SkillsSection"));
-const ProjectsSection = lazy(
-  () => import("./components/sections/ProjectsSection"),
-);
-const ContactsSection = lazy(
-  () => import("./components/sections/ContactsSection"),
-);
-
-const App = () => {
-  const activeSection = useNavigationStore((state) => state.activeSection);
+export default function App() {
+  const activeSection = useNavigationStore((s) => s.activeSection);
 
   return (
-    <div className="relative min-h-screen bg-[#020205] overflow-hidden">
-      <Suspense fallback={null}>
-        <div className="relative z-10">
-          {activeSection === "hero" && <HeroSection />}
-          {activeSection === "about" && <AboutSection />}
-          {activeSection === "journey" && <JourneySection />}
-          {activeSection === "skills" && <SkillsSection />}
-          {activeSection === "projects" && <ProjectsSection />}
-          {activeSection === "contact" && <ContactsSection />}
-        </div>
-      </Suspense>
-
+    <main className="min-h-screen bg-[#020205] text-white">
       <Navbar />
-    </div>
-  );
-};
 
-export default App;
+      <AnimatePresence mode="wait">
+        {activeSection === "hero" && (
+          <motion.div
+            key="hero"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <HeroSection />
+          </motion.div>
+        )}
+        {activeSection === "about" && (
+          <motion.div
+            key="about"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <AboutSection />
+          </motion.div>
+        )}
+        {activeSection === "journey" && (
+          <motion.div
+            key="journey"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <JourneySection />
+          </motion.div>
+        )}
+        {activeSection === "skills" && (
+          <motion.div
+            key="skills"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <SkillsSection />
+          </motion.div>
+        )}
+        {activeSection === "projects" && (
+          <motion.div
+            key="projects"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <ProjectsSection />
+          </motion.div>
+        )}
+        {activeSection === "contact" && (
+          <motion.div
+            key="contact"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.5 } }}
+          >
+            <ContactSection />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </main>
+  );
+}
