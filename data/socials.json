@@ -1,0 +1,30 @@
+[
+  {
+    "name": "GitHub",
+    "slug": "github",
+    "icon": "/contacts/github.svg",
+    "url": "https://github.com/kushalsdesk",
+    "description": "Explore repositories"
+  },
+  {
+    "name": "LinkedIn",
+    "slug": "linkedin",
+    "icon": "/contacts/linkedin.svg",
+    "url": "https://www.linkedin.com/in/kushal-mondal-dev/",
+    "description": "Connect professionally"
+  },
+  {
+    "name": "LeetCode",
+    "slug": "leetcode",
+    "icon": "/contacts/leetcode.svg",
+    "url": "https://leetcode.com/u/caracaldev",
+    "description": "View coding solutions"
+  },
+  {
+    "name": "X",
+    "slug": "x",
+    "icon": "/contacts/x.svg",
+    "url": "",
+    "description": "Profile handle coming soon"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "first",
+    "name": "Lumora | Toys & Lifestyle",
+    "type": "E-commerce Platform",
+    "description": "Discover intentional, skill-building toys that feel like lifestyle. Explore Lumora's curated collection of educational, decorative, and miniature toys.",
+    "tech": [
+      { "name": "Next.js", "icon": "/skills/nextjs.svg" },
+      { "name": "TypeScript", "icon": "/skills/typescript.svg" },
+      { "name": "PostgreSQL", "icon": "/skills/postgresql.svg" }
+    ],
+    "color": "#F59E0B",
+    "glowColor": "from-amber-500/20 to-orange-500/20",
+    "image": "",
+    "github": "#",
+    "live": "#"
+  },
+  {
+    "id": "second",
+    "name": "Notes & Tones | Guitar",
+    "type": "Learning Platform",
+    "description": "Understand Guitar Learning by yourself with provided Docs that can explain every bit one can play and why should they play it.",
+    "tech": [
+      { "name": "React", "icon": "/skills/react.svg" },
+      { "name": "Node.js", "icon": "/skills/node.svg" },
+      { "name": "MongoDB", "icon": "/skills/mongodb.svg" }
+    ],
+    "color": "#F97316",
+    "glowColor": "from-orange-500/20 to-amber-600/20",
+    "image": "",
+    "github": "#",
+    "live": "#"
+  },
+  {
+    "id": "third",
+    "name": "GreenPenny | Tracker",
+    "type": "Analytics App",
+    "description": "Track expenses, manage bills, and grow your wealth with intelligent insights through centralized monitoring.",
+    "tech": [
+      { "name": "React", "icon": "/skills/react.svg" },
+      { "name": "Express", "icon": "/skills/express.svg" },
+      { "name": "Redis", "icon": "/skills/redis.svg" }
+    ],
+    "color": "#FCD34D",
+    "glowColor": "from-amber-300/20 to-yellow-500/20",
+    "image": "",
+    "github": "#",
+    "live": "#"
+  },
+  {
+    "id": "fourth",
+    "name": "Treat Earth Well",
+    "type": "Article App",
+    "description": "Here we talk about earth & our relationship, try to concern people with their activity to save our planet, specially with Technical Machines.",
+    "tech": [
+      { "name": "Next.js", "icon": "/skills/nextjs.svg" },
+      { "name": "Framer Motion", "icon": "/skills/framer.svg" },
+      { "name": "TypeScript", "icon": "/skills/typescript.svg" }
+    ],
+    "color": "#FB923C",
+    "glowColor": "from-orange-400/20 to-amber-500/20",
+    "image": "",
+    "github": "#",
+    "live": "#"
+  }
+]

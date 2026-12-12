@@ -1,0 +1,65 @@
+[
+  {
+    "id": "current",
+    "year": "2024 - Present",
+    "title": "Backend & Systems",
+    "subtitle": "Independent",
+    "glowColor": [0.96, 0.62, 0.04],
+    "planetColor": "#F59E0B",
+    "resources": [
+      { "name": "Go", "icon": "/skills/golang.svg" },
+      { "name": "Linux", "icon": "/skills/linux.svg" },
+      { "name": "NestJS", "icon": "/skills/nest.svg" },
+      { "name": "Podman", "icon": "/skills/podman.svg" },
+      { "name": "Docker", "icon": "/skills/docker.svg" },
+      { "name": "PostgreSQL", "icon": "/skills/postgresql.svg" },
+      { "name": "Redis", "icon": "/skills/redis.svg" }
+    ],
+    "notes": [
+      "Designed and built backend systems using Golang and TypeScript",
+      "Implemented REST APIs with monolithic and microservice architectures",
+      "Maintained Git-based workflows with branching, pull requests, and merges",
+      "Worked in Linux-based environments with Docker and SSH"
+    ]
+  },
+  {
+    "id": "startup",
+    "year": "2021 - 2024",
+    "title": "Software Engineer",
+    "subtitle": "Leads4Needs",
+    "glowColor": [0.98, 0.45, 0.09],
+    "planetColor": "#F97316",
+    "resources": [
+      { "name": "Next.js", "icon": "/skills/nextjs.svg" },
+      { "name": "TypeScript", "icon": "/skills/typescript.svg" },
+      { "name": "Node.js", "icon": "/skills/node.svg" },
+      { "name": "Express", "icon": "/skills/express.svg" },
+      { "name": "MongoDB", "icon": "/skills/mongodb.svg" },
+      { "name": "Git", "icon": "/skills/git.svg" }
+    ],
+    "notes": [
+      "Built web application using Next.js (pages router) and Redux",
+      "Implemented client-side data flows using production APIs",
+      "Worked on authentication flows, dashboards, and business listings",
+      "Wrote JavaScript and TSX for real product features"
+    ]
+  },
+  {
+    "id": "education",
+    "year": "2017 - 2020",
+    "title": "BCA, Computer Programming",
+    "subtitle": "West Bengal University of Technology",
+    "glowColor": [0.99, 0.9, 0.54],
+    "planetColor": "#FDE68A",
+    "resources": [
+      { "name": "C++", "icon": null },
+      { "name": "MySQL", "icon": "/skills/mysql.svg" },
+      { "name": "Networks", "icon": null }
+    ],
+    "notes": [
+      "Built foundational programming skills",
+      "Explored web technologies and databases",
+      "Developed problem-solving mindset and systemic logic design"
+    ]
+  }
+]

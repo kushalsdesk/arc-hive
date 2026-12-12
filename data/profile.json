@@ -1,0 +1,17 @@
+{
+  "name": "Kushal Mondal",
+  "shortName": "Kushal",
+  "role": "Backend & Systems Developer",
+  "email": "kushalmondal.dev@gmail.com",
+  "intro": "I design and build resilient backend services, APIs, and terminal-first tools—from system architecture down to every network call.",
+  "about": "I'm Kushal Mondal, a backend and systems-focused developer drawn to how software behaves beneath the surface—low-level communication, concurrent services, and reliable data flows. From designing Go and TypeScript APIs to running containerized Linux workloads with Docker and Podman, I focus on clean abstractions, predictable performance, and shipping dependable systems on schedule.",
+  "contact": "Looking for a backend engineer, collaborating on distributed systems, or building something reliable from the ground up? Let's connect.",
+  "experience": "05+",
+  "clients": "20+",
+  "projectCount": "25+",
+  "stackGroups": [
+    ["Go", "TypeScript", "NestJS", "Next.js", "Zustand"],
+    ["PostgreSQL", "MongoDB", "Redis", "Kafka"],
+    ["Docker", "Podman", "Linux", "Git", "Neovim", "WezTerm"]
+  ]
+}
